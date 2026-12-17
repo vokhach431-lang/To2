@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tổ 2 – Đoàn Kết & Bứt Phá</title>
+  <style>
+    :root {
+      --bg-grad-1: #0b132b;
+      --bg-grad-2: #161830;
+      --bg-grad-3: #1a1128;
+      --card-bg: #1e2438;
+      --card-inner: #161b2e;
+      --btn-dark: #283046;
+      --btn-dark-hover: #323c57;
+      --border: #333c56;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
+      --cyan: #38bdf8;
+      --cyan-dark: #0ea5e9;
+      --yellow: #facc15;
+      --yellow-soft: #eab308;
+    }
+
+    body.light {
+      --bg-grad-1: #eef2ff;
+      --bg-grad-2: #f1f5f9;
+      --bg-grad-3: #e0f2fe;
+      --card-bg: #ffffff;
+      --card-inner: #f8fafc;
+      --btn-dark: #e2e8f0;
+      --btn-dark-hover: #cbd5e1;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #334155;
+      --text-dim: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--bg-grad-1), var(--bg-grad-2) 50%, var(--bg-grad-3));
+      color: var(--text);
+      padding: 18px 14px 40px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .header h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-top: 4px;
+    }
+
+    /* Main Nav 2x2 */
+    .nav-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .nav-btn {
+      background: var(--btn-dark);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--btn-dark-hover);
+    }
+
+    .nav-btn.home-btn {
+      background: linear-gradient(90deg, #38bdf8, #22d3ee);
+      color: #0b132b;
+      border-color: transparent;
+    }
+
+    .nav-btn.active {
+      border: 2px solid var(--yellow);
+      box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.2);
+    }
+
+    /* Control rows */
+    .ctrl-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .ctrl-btn {
+      background: var(--btn-dark);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: var(--btn-dark-hover);
+    }
+
+    .ctrl-btn.cyan {
+      background: linear-gradient(90deg, #38bdf8, #22d3ee);
+      color: #0b132b;
+      border-color: transparent;
+    }
+
+    .ctrl-row.bottom-gap {
+      margin-bottom: 18px;
+    }
+
+    /* Tabs */
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Home Tab */
+    .quote-card {
+      text-align: center;
+      padding: 24px 18px;
+    }
+
+    .quote-text {
+      color: var(--cyan);
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+
+    .quote-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-card {
+      text-align: center;
+      padding: 24px 16px;
+    }
+
+    .stat-number {
+      color: var(--yellow);
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .journey-card h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .journey-card p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .journey-steps {
+      margin-top: 10px;
+      font-weight: 600;
+      color: var(--text);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    /* Study Tab */
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 16px;
+    }
+
+    .timer-box {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .timer-label {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .timer-display {
+      color: var(--yellow);
+      font-size: 2.35rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+    }
+
+    .timer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .timer-btn {
+      background: var(--btn-dark);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .timer-btn.primary {
+      background: linear-gradient(90deg, #38bdf8, #22d3ee);
+      color: #0b132b;
+      border-color: transparent;
+    }
+
+    .methods-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .method-card {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .method-card h4 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .method-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    /* Members Tab */
+    .members-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .member-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 10px 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 215px;
+    }
+
+    .member-card.leader {
+      border: 2px solid var(--yellow);
+    }
+
+    .leader-badge {
+      color: var(--yellow);
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: 0.4px;
+    }
+
+    .avatar-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #0f3a61;
+      border: 2.5px solid var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      margin-bottom: 10px;
+    }
+
+    .member-name {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .member-role {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .quick-fb-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      width: 100%;
+      max-width: 155px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: var(--btn-dark);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .quick-fb-btn:hover {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: var(--cyan);
+    }
+
+    /* Facebook Tab */
+    .search-input {
+      width: 100%;
+      background: var(--card-inner);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.96rem;
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--cyan);
+    }
+
+    .fb-item {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .fb-info h4 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .fb-info p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .fb-link-btn {
+      background: var(--btn-dark);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 10px;
+      padding: 8px 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.86rem;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .fb-link-btn:hover {
+      background: rgba(56, 189, 248, 0.15);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <h1>🌟 TỔ 2 – ĐOÀN KẾT &amp; BỨT PHÁ</h1>
+      <p>Sĩ số hiện tại: <span id="memberCountTop">11</span> thành viên</p>
+    </header>
+
+    <!-- 2x2 Navigation -->
+    <nav class="nav-grid">
+      <button class="nav-btn home-btn active" data-tab="home" onclick="switchTab('home')">
+        🏠 Trang chủ
+      </button>
+      <button class="nav-btn" data-tab="study" onclick="switchTab('study')">
+        📚 Góc học tập
+      </button>
+      <button class="nav-btn" data-tab="members" onclick="switchTab('members')">
+        👥 Thành viên
+      </button>
+      <button class="nav-btn" data-tab="facebook" onclick="switchTab('facebook')">
+        🌐 Facebook
+      </button>
+    </nav>
+
+    <!-- Admin Toolbar -->
+    <div class="ctrl-row">
+      <button class="ctrl-btn" onclick="alert('Chế độ chủ trang sửa đang mở')">👩‍💻 Chủ trang sửa</button>
+      <button class="ctrl-btn" onclick="toggleTheme()">🌓 Nền sáng/tối</button>
+    </div>
+
+    <div class="ctrl-row">
+      <button class="ctrl-btn cyan" onclick="addMember()">➕ Thêm thành viên</button>
+      <button class="ctrl-btn" onclick="changePin()">🔑 Đổi mã PIN</button>
+      <button class="ctrl-btn" onclick="copyJSON()">📋 Sao chép JSON</button>
+    </div>
+
+    <div class="ctrl-row bottom-gap">
+      <button class="ctrl-btn" onclick="toggleLock()">🔒 <span id="lockLabel">Khóa sửa</span></button>
+      <button class="ctrl-btn" onclick="resetDefault()">↺ Khôi phục mặc định</button>
+    </div>
+
+    <!-- TAB 1: TRANG CHỦ -->
+    <section id="tab-home" class="tab-panel active">
+      <div class="card quote-card">
+        <div class="quote-text" id="quoteText">
+          “Học tập hôm nay là nền tảng cho ngày mai tỏa sáng!”
+        </div>
+        <div class="quote-actions">
+          <button class="ctrl-btn" onclick="changeQuote()">✨ Đổi câu động lực</button>
+          <button class="ctrl-btn cyan" onclick="switchTab('members')">👥 Xem thành viên</button>
+        </div>
+      </div>
+
+      <div class="card stat-card">
+        <div class="stat-number" id="memberCountCard">11</div>
+        <div class="stat-label">Thành viên Tổ 2</div>
+      </div>
+
+      <div class="card stat-card">
+        <div class="stat-number">4</div>
+        <div class="stat-label">Ghi chú &amp; tài liệu</div>
+      </div>
+
+      <div class="card stat-card">
+        <div class="stat-number">3 Năm</div>
+        <div class="stat-label">Hành trình đồng hành</div>
+      </div>
+
+      <div class="card journey-card">
+        <h2>🎓 HÀNH TRÌNH 3 NĂM TỔ 2</h2>
+        <p>Gắn kết từng ngày – sẻ chia từng bài vở – bứt phá mọi mục tiêu!</p>
+        <div class="journey-steps">
+          🌱 Năm 1: Khởi đầu • ⚡ Năm 2: Bứt phá • 🏆 Năm 3: Tỏa sáng
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: GÓC HỌC TẬP -->
+    <section id="tab-study" class="tab-panel">
+      <div class="card">
+        <div class="section-title">📚 Góc học tập Tổ 2</div>
+        <p class="section-sub">Phương pháp học tập, đồng hồ Pomodoro và kho ghi chú chung.</p>
+
+        <div class="timer-box">
+          <div class="timer-label">⏱️ Phiên tập trung học bài</div>
+          <div class="timer-display" id="timerDisplay">25:00</div>
+          <div class="timer-actions">
+            <button class="timer-btn primary" id="startBtn" onclick="toggleTimer()">▶️ Bắt đầu</button>
+            <button class="timer-btn" onclick="setTimer(25)">25 phút</button>
+            <button class="timer-btn" onclick="setTimer(5)">Nghỉ 5p</button>
+            <button class="timer-btn" onclick="resetTimer()">↺ Đặt lại</button>
+          </div>
+        </div>
+
+        <div class="methods-title">🧠 Phương pháp học hiệu quả</div>
+
+        <div class="method-card">
+          <h4>Active Recall – Tự chủ động gợi nhớ</h4>
+          <p>Đọc một phần kiến thức, gấp tài liệu rồi tự trả lời câu hỏi và đối chiếu phần còn thiếu.</p>
+        </div>
+
+        <div class="method-card">
+          <h4>Spaced Repetition – Lặp lại ngắt quãng</h4>
+          <p>Ôn lại kiến thức theo chu kỳ tăng dần: 1 ngày, 3 ngày, 7 ngày, 14 ngày.</p>
+        </div>
+
+        <div class="method-card">
+          <h4>Kỹ thuật Feynman</h4>
+          <p>Thử giải thích khái niệm khó bằng ngôn ngữ đơn giản như đang dạy lại cho người khác.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: THÀNH VIÊN -->
+    <section id="tab-members" class="tab-panel">
+      <div class="members-grid" id="membersGrid"></div>
+    </section>
+
+    <!-- TAB 4: FACEBOOK -->
+    <section id="tab-facebook" class="tab-panel">
+      <div class="card">
+        <div class="section-title">🌐 Liên kết Facebook thành viên Tổ 2</div>
+        <p class="section-sub">Bấm vào từng liên kết để mở trang Facebook nhanh.</p>
+        <input
+          type="text"
+          class="search-input"
+          id="fbSearch"
+          placeholder="Tìm theo tên thành viên"
+          oninput="renderFacebook()"
+        />
+        <div id="fbList"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const defaultMembers = [
+  {
+    name: "Lê Thị Hồng Hảo",
+    role: "Tổ trưởng • Dẫn dắt nhiệt huyết",
+    icon: "🦸‍♀️",
+    img: "hao.jpeg",
+    leader: true,
+    fb: "https://www.facebook.com/share/1NZf1o4V9e/"
+  },
+  {
+    name: "Nguyễn Bảo An",
+    role: "Thành viên • Năng động",
+    icon: "⚡",
+    img: "",
+    fb: "https://www.facebook.com/share/1FwurDi8TB/"
+  },
+  {
+    name: "Phạm Quốc Dũng",
+    role: "Thành viên • Bứt phá",
+    icon: "🔥",
+    img: "",
+    fb: "https://www.facebook.com/share/1Dpmu66cyt/"
+  },
+  {
+    name: "Ngô Hoàng Nhã Hân",
+    role: "Thành viên • Sáng tạo",
+    icon: "🎨",
+    img: "",
+    fb: "https://www.facebook.com/share/1ESwAj7K1t/"
+  },
+  {
+    name: "Lê Nhất Thiện",
+    role: "Thành viên • Chăm chỉ",
+    icon: "📖",
+    img: "",
+    fb: "https://www.facebook.com/share/1AEPyuD5GJ/"
+  },
+  {
+    name: "Thiều Thị Lệ Quyên",
+    role: "Thành viên • Tỏa sáng",
+    icon: "✨",
+    img: "quyen.jpeg",
+    fb: "https://www.facebook.com/share/1AHgzXMLcp/"
+  },
+  {
+    name: "Lê Bảo Châu",
+    role: "Thành viên • Vui vẻ",
+    icon: "😄",
+    img: "",
+    fb: "https://www.facebook.com/share/1FR3jgJSoU/"
+  },
+  {
+    name: "Nguyễn Thị Bích Nhi",
+    role: "Thành viên • Đoàn kết",
+    icon: "🤝",
+    img: "",
+    fb: "https://www.facebook.com/share/1EVbPJCZzb/"
+  },
+  {
+    name: "Nguyễn Thị Diễm Tú",
+    role: "Thành viên • Kiên trì",
+    icon: "🚀",
+    img: "tu.jpeg",
+    fb: "https://www.facebook.com/share/14yeR9TYtwJ/"
+  },
+  {
+    name: "Trần Ngọc Hải",
+    role: "Thành viên • Nhiệt tình",
+    icon: "🌟",
+    img: "hai.jpeg",
+    fb: "https://www.facebook.com/share/1MiFt8S6Un/"
+  },
+  {
+    name: "Lâm Tâm Như",
+    role: "Thành viên • Tự tin",
+    icon: "🎵",
+    img: "",
+    fb: "https://www.facebook.com/share/19qXhWqq7J/"
+  }
+];
+
+
+    const quotes = [
+      "“Học tập hôm nay là nền tảng cho ngày mai tỏa sáng!”",
+      "“Đoàn kết từng ngày – sẻ chia từng bài vở – bứt phá mọi mục tiêu!”",
+      "“Thành công là tổng hợp của những nỗ lực nhỏ lặp đi lặp lại mỗi ngày!”"
+    ];
+
+    let members = JSON.parse(JSON.stringify(defaultMembers));
+    let quoteIndex = 0;
+    let isLocked = false;
+    let pin = "1234";
+
+    // Timer state
+    let timerSeconds = 25 * 60;
+    let currentBaseMinutes = 25;
+    let timerInterval = null;
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("light");
+    }
+
+    function updateCounts() {
+      document.getElementById("memberCountTop").textContent = members.length;
+      document.getElementById("memberCountCard").textContent = members.length;
+    }
+
+    function changeQuote() {
+      quoteIndex = (quoteIndex + 1) % quotes.length;
+      document.getElementById("quoteText").textContent = quotes[quoteIndex];
+    }
+
+    function toggleLock() {
+      isLocked = !isLocked;
+      document.getElementById("lockLabel").textContent = isLocked ? "Mở khóa sửa" : "Khóa sửa";
+    }
+
+    function changePin() {
+      const nextPin = prompt("Nhập mã PIN mới (4 số):", pin);
+      if (nextPin && nextPin.trim()) {
+        pin = nextPin.trim();
+        alert("Đã cập nhật mã PIN thành công!");
+      }
+    }
+
+    function addMember() {
+      if (isLocked) {
+        alert("Đang ở chế độ khóa sửa. Hãy mở khóa trước!");
+        return;
+      }
+      const num = members.length + 1;
+      const name = prompt("Nhập tên thành viên mới:", "Thành Viên " + num);
+      if (!name) return;
+      const role = prompt("Nhập mô tả ngắn:", "Thành viên • Năng động") || "Thành viên • Năng động";
+      const fb = prompt("Nhập link Facebook (tùy chọn):", "https://www.facebook.com/") || "";
+      members.push({ name: name.trim(), role: role.trim(), icon: "⭐", fb: fb.trim() });
+      updateCounts();
+      renderMembers();
+      renderFacebook();
+    }
+
+    function copyJSON() {
+      const data = JSON.stringify({ to: "Tổ 2 – Đoàn Kết & Bứt Phá", members }, null, 2);
+      navigator.clipboard.writeText(data).then(() => {
+        alert("Đã sao chép JSON danh sách thành viên!");
+      });
+    }
+
+    function resetDefault() {
+      if (isLocked) {
+        alert("Đang ở chế độ khóa sửa!");
+        return;
+      }
+      if (confirm("Khôi phục về 11 thành viên mặc định?")) {
+        members = JSON.parse(JSON.stringify(defaultMembers));
+        quoteIndex = 0;
+        document.getElementById("quoteText").textContent = quotes[0];
+        updateCounts();
+        renderMembers();
+        renderFacebook();
+      }
+    }
+
+    function renderMembers() {
+      const grid = document.getElementById("membersGrid");
+      grid.innerHTML = members.map(m => `
+        <div class="member-card ${m.leader ? "leader" : ""}">
+          ${m.leader ? `<div class="leader-badge">👑 TỔ TRƯỞNG</div>` : ""}
+          <div class="avatar-circle">${m.icon}</div>
+          <div>
+            <div class="member-name">${m.name}</div>
+            <div class="member-role">${m.role}</div>
+          </div>
+          ${m.fb
+            ? `<a class="quick-fb-btn" href="${m.fb}" target="_blank" rel="noopener noreferrer">🌐 Facebook</a>`
+            : `<span class="member-role" style="margin-bottom:0;">Chưa có link</span>`
+          }
+        </div>
+      `).join("");
+    }
+
+    function renderFacebook() {
+      const keyword = document.getElementById("fbSearch").value.trim().toLowerCase();
+      const list = document.getElementById("fbList");
+      const filtered = members.filter(m => m.name.toLowerCase().includes(keyword));
+
+      if (!filtered.length) {
+        list.innerHTML = `<p style="color:var(--text-muted);text-align:center;padding:12px;">Không tìm thấy thành viên phù hợp.</p>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(m => `
+        <div class="fb-item">
+          <div class="fb-info">
+            <h4>${m.leader ? "👑 " : ""}${m.name}</h4>
+            <p>${m.role}</p>
+          </div>
+          ${m.fb
+            ? `<a class="fb-link-btn" href="${m.fb}" target="_blank" rel="noopener noreferrer">🌐 Mở FB</a>`
+            : `<span style="font-size:0.86rem;color:var(--text-muted);">Chưa cập nhật</span>`
+          }
+        </div>
+      `).join("");
+    }
+
+    // Pomodoro functions
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function updateTimerUI() {
+      document.getElementById("timerDisplay").textContent = formatTime(timerSeconds);
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById("startBtn");
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = "▶️ Bắt đầu";
+        return;
+      }
+      btn.textContent = "⏸️ Tạm dừng";
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          updateTimerUI();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          btn.textContent = "▶️ Bắt đầu";
+          alert("Hết giờ phiên tập trung! Hãy nghỉ ngơi một chút nhé.");
+        }
+      }, 1000);
+    }
+
+    function setTimer(minutes) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      currentBaseMinutes = minutes;
+      timerSeconds = minutes * 60;
+      document.getElementById("startBtn").textContent = "▶️ Bắt đầu";
+      updateTimerUI();
+    }
+
+    function resetTimer() {
+      setTimer(currentBaseMinutes);
+    }
+
+    // Init
+    updateCounts();
+    renderMembers();
+    renderFacebook();
+    updateTimerUI();
+  </script>
+</body>
+</html>
+      
